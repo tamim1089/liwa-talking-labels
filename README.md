@@ -45,13 +45,17 @@ The proposed station uses an ordinary laptop or phone with a browser. Speakers o
 | `docs/demo.md` | Five-minute walkthrough and short demo recording script. |
 | `docs/validation.md` | Browser checks and two-participant evidence sheet. |
 
-```mermaid
-flowchart LR
-    A[Browser] --> B[Choose language and scenario]
-    B --> C[Read or listen]
-    C --> D[Select and check answer]
-    D --> E[Feedback and session progress]
-```
+![Lux Liwa sequence diagram showing language and scenario selection, optional audio, answer scoring, and feedback](diagrams/01-learner-sequence.png)
+
+[Download the five-figure PDF](diagrams/lux-liwa-diagram-pack.pdf)
+
+| Figure | Full-size image |
+| --- | --- |
+| Learner sequence | [View PNG](diagrams/01-learner-sequence.png) |
+| Software architecture and data flow | [View PNG](diagrams/02-software-architecture.png) |
+| Proposed laptop and phone setup | [View PNG](diagrams/03-hardware-setup.png) |
+| Stall worked example | [View PNG](diagrams/04-stall-worked-example.png) |
+| Verification and field-testing status | [View PNG](diagrams/05-verification-status.png) |
 
 The scoring is deterministic and runs locally in the page. The app has no account, analytics, microphone capture, or application data backend. Browser speech is optional and may use a platform service.
 
