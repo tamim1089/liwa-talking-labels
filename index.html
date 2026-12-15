@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202f28">
+  <title>Lux Liwa</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.mjs" type="module"></script>
+</head>
+<body>
+  <header><div class="wrap top"><a class="brand" href="./"><i aria-hidden="true">✦</i> Lux <span>Liwa</span></a><button id="language" lang="ar">العربية</button></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div><p class="eyebrow" id="context"></p><h1 id="headline"></h1><p class="intro" id="intro"></p></div>
+      <div class="landscape" aria-hidden="true"><div class="sun"></div><div class="dune far"></div><div class="dune near"></div><div class="dune foreground"></div></div>
+    </section>
+    <section class="workspace" aria-label="Practice">
+      <aside><h2 id="choose"></h2><nav id="lessons" aria-labelledby="choose"></nav><p id="progress"></p></aside>
+      <article class="board">
+        <div class="board-top"><p class="eyebrow" id="scenario-label"></p><button id="listen" type="button"></button></div>
+        <h2 id="lesson-title" tabindex="-1"></h2><p id="situation"></p>
+        <form id="exercise">
+          <fieldset><legend id="prompt"></legend><div id="answers"></div></fieldset>
+          <button class="primary" id="submit" type="submit" disabled></button>
+        </form>
+        <p id="feedback" role="status"></p>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap" id="footer"></footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Lux Liwa · Tatweer pitch</title>
+<style>
+@page { size: 12in 6.75in; margin: 0 }
+* { box-sizing: border-box }
+body { margin:0; font: 23px system-ui,sans-serif; color:#203029; background:#f5efe4 }
+section { width:12in; height:6.75in; padding:.64in .7in; display:flex; flex-direction:column; justify-content:center; break-after:page; overflow:hidden }
+section:last-child { break-after:auto }
+.dark { background:#203029; color:#fff8e9 }
+.kicker { font-size:15px; font-weight:750; text-transform:uppercase; letter-spacing:.14em; color:#965033 }
+.dark .kicker { color:#e4ac74 }
+h1,h2 { font: 56px/1.06 Georgia,serif; margin:.2em 0 .35em }
+h1 { font-size:94px }
+p { margin:.22em 0 .85em; line-height:1.45 }
+.grid { display:grid; grid-template-columns:1fr 1.25fr; gap:32px; align-items:center }
+img { display:block; width:100%; border-radius:12px }
+.large { font-size:32px; max-width:29ch }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px }
+.cards div { border:1px solid #d9cdbb; padding:18px; border-radius:10px; font-size:20px }
+.cards strong { display:block; margin-bottom:8px }
+</style>
+<section class="dark">
+  <div class="kicker">Tatweer Edition 2 · Community track</div>
+  <h1>Lux Liwa</h1>
+  <p class="large">Practice for the conversations and transactions that happen when visitors arrive.</p>
+</section>
+<section>
+  <div class="kicker">The opportunity</div>
+  <h2>From visitors to local opportunity</h2>
+  <p class="large">Could short, bilingual practice help Liwa youth prepare to guide visitors, welcome guests, and run stalls?</p>
+  <p>We built a working prototype to test that question.</p>
+</section>
+<section>
+  <div class="grid">
+    <div><div class="kicker">Working demo</div><h2>Practice, retry, understand</h2><p>Choose a situation, submit an answer, and see the reasoning. Switch between English and Arabic.</p></div>
+    <img src="../assets/demo-desktop.png" alt="The working stall exercise and answer feedback">
+  </div>
+</section>
+<section>
+  <div class="grid">
+    <div><div class="kicker">Proposed setup</div><h2>At the table or on a phone</h2><p>Use a laptop for shared practice or a phone for individual practice. Read-aloud depends on available device voices.</p></div>
+    <img src="../assets/hardware-setup.png" alt="Laptop and phone deployment concept">
+  </div>
+</section>
+<section>
+  <div class="kicker">Scope and distinction</div>
+  <h2>Three skills in one local practice flow</h2>
+  <div class="cards">
+    <div><strong>Guide</strong>Give useful visitor directions.</div>
+    <div><strong>Host</strong>Offer a visitor an easy way to start a conversation.</div>
+    <div><strong>Sell</strong>Calculate change in AED.</div>
+  </div>
+  <p style="margin-top:22px">General language apps teach conversation. Lux Liwa pairs it with locally framed scenarios and stall arithmetic.</p>
+</section>
+<section class="dark">
+  <div class="kicker">Proof and next milestone</div>
+  <h2>The core works in the browser.</h2>
+  <p>Verified scoring, retry, progress, and the Arabic mobile layout in Chromium.</p>
+  <p>Real-user evidence and local impact remain unverified. The next milestone is to observe two consenting participants and use their feedback to improve the exercises.</p>
+</section>

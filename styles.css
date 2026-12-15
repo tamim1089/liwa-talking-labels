@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #202f28;
+  background: #f5efe4;
+  --forest: #202f28;
+  --sand: #f5efe4;
+  --paper: #fffaf1;
+  --line: #d9cdbb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+header { border-bottom: 1px solid var(--line); }
+.top { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
+.brand { text-decoration: none; color: inherit; font-weight: 750; font-size: 1.32rem; }
+.brand i { color: #974426; font-style: normal; margin-inline-end: .35rem; }
+.brand span { font-weight: 450; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #aa4f29; outline-offset: 3px; }
+#language, #listen { background: var(--paper); border: 1px solid var(--line); border-radius: 30px; padding: .45rem .9rem; }
+.hero { position: relative; isolation: isolate; overflow: hidden; margin-block: 28px; border-radius: 18px; padding: clamp(27px, 6vw, 65px); color: #fff8e9; background: var(--forest); }
+.hero > div:first-child { position: relative; z-index: 1; }
+.eyebrow { text-transform: uppercase; font-size: .72rem; font-weight: 750; letter-spacing: .13em; }
+[dir=rtl] .eyebrow { letter-spacing: normal; }
+h1, .board h2 { font-family: Georgia, serif; font-weight: 500; }
+h1 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1; margin: .28em 0 .17em; }
+[dir=rtl] h1, [dir=rtl] .board h2 { font-family: system-ui, sans-serif; }
+.intro { max-width: 34ch; line-height: 1.5; margin-bottom: 0; }
+.landscape { position: absolute; inset-block: 0; inset-inline-end: 0; width: 53%; opacity: .75; }
+.sun { width: 92px; aspect-ratio: 1; background: #e3ae6d; border-radius: 50%; position: absolute; top: 15%; right: 19%; }
+.dune { position: absolute; width: 125%; height: 85%; border-radius: 50% 50% 0 0; }
+.far { background: #aa6849; bottom: -33%; right: -27%; transform: rotate(-13deg); }
+.near { background: #cb8b5f; bottom: -56%; right: 15%; transform: rotate(15deg); }
+.foreground { background: #814d37; bottom: -66%; right: -40%; transform: rotate(-14deg); }
+.workspace { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; }
+aside h2 { font-size: .95rem; margin: .3rem 0 .85rem; }
+nav { display: grid; gap: 7px; }
+nav button { text-align: start; padding: .8rem 1rem; border: 1px solid transparent; border-radius: 8px; background: transparent; }
+nav button[aria-current=true] { background: #e5d9c5; border-color: #cdb99d; font-weight: 700; }
+#progress, footer { color: #51594c; font-size: .88rem; }
+.board { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 4vw, 36px); }
+.board-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.board h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin: .15em 0; }
+#situation { margin: .55em 0 1.4em; line-height: 1.55; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-weight: 720; margin-bottom: 10px; }
+#answers { display: grid; gap: 7px; }
+label { display: flex; gap: .65em; align-items: baseline; border: 1px solid var(--line); padding: .62em .75em; border-radius: 7px; cursor: pointer; }
+label:has(:checked) { background: #e7ebdb; border-color: #596a50; }
+input { margin: 0; accent-color: var(--forest); }
+.primary { margin-top: 16px; padding: .6rem 1rem; background: var(--forest); color: white; border: 0; border-radius: 7px; }
+.primary:disabled { opacity: .55; cursor: default; }
+#feedback { line-height: 1.5; margin-block: 12px 0; }
+#feedback:empty { margin: 0; }
+#feedback[data-result=correct] { color: #29513b; }
+#feedback[data-result=retry] { color: #934424; }
+footer { padding-block: 20px; }
+@media (max-width: 680px) {
+  .wrap { width: calc(100% - 28px); }
+  .workspace { grid-template-columns: 1fr; gap: 8px; }
+  nav { display: flex; flex-wrap: wrap; }
+  nav button { padding: .53rem .62rem; }
+  .landscape { opacity: .33; }
+}

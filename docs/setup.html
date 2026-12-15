@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lux Liwa · Demo setup</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; font: 17px system-ui,sans-serif; color:#203029; background:#f5efe4 }
+main { max-width:1040px; margin:auto; padding:40px 36px }
+h1 { font: 52px Georgia,serif; margin:10px 0 }
+p { line-height:1.55 }
+.kicker { color:#884327; font-weight:700; text-transform:uppercase; letter-spacing:.1em; font-size:13px }
+.devices { display:flex; align-items:end; gap:38px; margin:24px 0; flex-wrap:wrap }
+figure { margin:0 }
+figcaption { text-align:center; margin:12px 0 0 }
+.device { background:#273731; padding:11px; border-radius:15px; box-shadow:0 7px 22px #34281935 }
+.laptop { width:min(56vw,555px) }
+.laptop-base { height:13px; margin-inline:-12px; background:#6b7770; border-radius:1px 1px 16px 16px }
+.phone { width:132px; border-radius:22px; padding:7px }
+img { display:block; width:100%; border-radius:5px; background:#f5efe4 }
+.phone img { aspect-ratio:390/710; object-fit:cover; object-position:top; border-radius:15px }
+.flow { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:0; list-style:none }
+li { border:1px solid #d9cdbb; border-radius:8px; padding:14px; background:#fffaf1 }
+li strong { display:block }
+@media(max-width:520px){main{padding:22px}.flow{grid-template-columns:1fr}.laptop{width:100%}.devices{gap:18px}}
+</style>
+<main>
+  <div class="kicker">Lux Liwa · Proposed demo setup</div>
+  <h1>One shared practice station.</h1>
+  <p>Use an existing laptop at the demo table, or open the same practice on a phone.</p>
+  <div class="devices">
+    <figure><div class="device laptop"><img src="../assets/demo-desktop.png" alt="English practice screen shown on a proposed laptop setup"></div><div class="laptop-base"></div><figcaption>Laptop · shared station</figcaption></figure>
+    <figure><div class="device phone"><img src="../assets/demo-mobile.png" alt="Arabic practice screen shown on a proposed phone setup"></div><figcaption>Phone · individual practice</figcaption></figure>
+  </div>
+  <ol class="flow">
+    <li><strong>1. Choose</strong>Pick English or Arabic and open a scenario.</li>
+    <li><strong>2. Practice</strong>Read or listen, then select an answer.</li>
+    <li><strong>3. Get feedback</strong>Check the answer and try the next scenario.</li>
+  </ol>
+</main>
+</html>
