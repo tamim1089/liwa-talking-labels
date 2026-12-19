@@ -1,4 +1,4 @@
-import { dirhams, priceRound, scoreAnswer } from './lessons.mjs';
+import { dirhams, giveBack, priceRound, scoreAnswer } from './lessons.mjs';
 
 const text = {
   photoTitle: ['What are you selling?', 'ماذا تبيع؟'],
@@ -14,6 +14,33 @@ const text = {
   make: ['Make my lesson', 'جهّز درسي'],
   making: ['Making your lesson…', 'نجهّز درسك…'],
   reading: ['Looking at your photo…', 'ننظر إلى صورتك…'],
+  customer: ['I have a customer now', 'لدي زبون الآن'],
+  wayAsk: ['What would you do first?', 'ماذا تفعل أولاً؟'],
+  toWords: ['Learn the words', 'تعلّم الكلمات'],
+  goLive: ['Use it at my stall', 'استخدمه في منصتي'],
+  talk: ['Talk', 'تحدث'],
+  changeTab: ['Change', 'الباقي'],
+  touristTalks: ['Tourist talks', 'السائح يتحدث'],
+  youTalk: ['You talk in Arabic', 'تحدث بالعربية'],
+  listening: ['Tap when done', 'انقر عند الانتهاء'],
+  working: ['One moment…', 'لحظة…'],
+  liveHint: ['Tap a microphone. The tourist can speak in their own language.', 'انقر على الميكروفون. يمكن للسائح أن يتحدث بلغته.'],
+  sayThis: ['You can say', 'يمكنك أن تقول'],
+  sayLoud: ['Play it for them', 'شغّلها للسائح'],
+  translate: ['Translate', 'ترجم'],
+  typeTourist: ['Type what the tourist said', 'اكتب ما قاله السائح'],
+  noMic: ['The microphone is off. Type instead.', 'الميكروفون غير متاح. اكتب بدلاً من ذلك.'],
+  noHear: ['We did not catch that. Try again, closer to the phone.', 'لم نسمع ذلك جيداً. حاول مرة أخرى قرب الهاتف.'],
+  howMany: ['How many?', 'كم العدد؟'],
+  less: ['One less', 'أقل بواحد'],
+  moreItems: ['One more', 'أكثر بواحد'],
+  gave: ['Tap the notes they gave you', 'انقر على الأوراق النقدية التي أعطاك إياها'],
+  total: ['Total:', 'المجموع:'],
+  got: ['They gave:', 'أعطاك:'],
+  short: ['Still to pay:', 'المتبقي عليه:'],
+  giveBack: ['Give back', 'أعد له'],
+  exact: ['Exact money. No change.', 'المبلغ مضبوط. لا يوجد باقٍ.'],
+  clear: ['Clear', 'مسح'],
   wordsTitle: ['Five words to know', 'خمس كلمات تحتاجها'],
   toPitch: ['Learn the pitch', 'تعلّم طريقة العرض'],
   pitchTitle: ['Say these out loud', 'قل هذه الجمل بصوت عالٍ'],
@@ -46,7 +73,19 @@ const text = {
   noLesson: ['The lesson did not load. Check your connection and try again.', 'لم يتم تحميل الدرس. تحقق من الاتصال وحاول مرة أخرى.'],
   noCoach: ['The coach did not answer. Try again, or compare with this:', 'لم يرد المدرب. حاول مرة أخرى أو قارن بهذه الإجابة:']
 };
-const steps = ['photo', 'check', 'words', 'pitch', 'tourist', 'change', 'done'];
+// How a buyer judges a product decides how to sell it (Nelson 1970; Darby and Karni 1973).
+const ways = {
+  try: { label: ['Let them taste, smell or touch it', 'أدعه يتذوقه أو يشمه أو يلمسه'],
+    why: ['They cannot judge this by looking, so let them try it first.', 'لا يمكنه الحكم عليه بالنظر، لذلك دعه يجربه أولاً.'],
+    other: ['A shoe is different. You ask for the size first.', 'الحذاء مختلف. تسأل عن المقاس أولاً.'] },
+  fit: { label: ['Ask about their size or use', 'أسأله عن المقاس أو الاستخدام'],
+    why: ['They can see it, but it has to suit them. Ask what they need first.', 'يمكنه رؤيته، لكن يجب أن يناسبه. اسأله عما يحتاجه أولاً.'],
+    other: ['A pineapple is different. You let them taste it first.', 'الأناناس مختلف. تدعه يتذوقه أولاً.'] },
+  trust: { label: ['Show why they can trust it', 'أوضح له لماذا يثق به'],
+    why: ['They cannot check if it is real, even at home. Say what you know, and admit what you do not.', 'لا يمكنه التأكد من أنه أصلي حتى في منزله. قل ما تعرفه واعترف بما لا تعرفه.'],
+    other: ['A pineapple is different. One taste is enough to judge it.', 'الأناناس مختلف. تذوقه مرة يكفي للحكم عليه.'] }
+};
+const steps = ['photo', 'check', 'way', 'words', 'pitch', 'tourist', 'change', 'done'];
 const $ = (id) => document.getElementById(id);
 
 // A written example, so the app still works when the AI is down.
@@ -54,15 +93,20 @@ const sample = {
   facts: { name: 'Dates', ar: 'تمر', price: 25, maker: '', inside: '', food: true },
   lesson: {
     words: [['sweet', 'حلو'], ['soft', 'طري'], ['a box', 'علبة'], ['a taste', 'تذوّق'], ['a gift', 'هدية']].map(([en, ar]) => ({ en, ar })),
+    way: 'try',
     is: { en: 'These are dates.', ar: 'هذا تمر.' },
-    ask: { en: 'Are they for you, or for a gift?', ar: 'هل هو لك أم هدية؟' },
-    question: { en: 'Can I taste one before I buy?', ar: 'هل يمكنني أن أتذوق حبة قبل الشراء؟' }
+    do: { en: 'Would you like to taste one?', ar: 'هل تود أن تتذوق حبة؟' },
+    ask: { en: 'Is it sweet enough for you?', ar: 'هل حلاوته مناسبة لك؟' },
+    question: { en: 'How do I carry them home?', ar: 'كيف أحملها إلى المنزل؟' }
   }
 };
 
 let lang = 0;
 try { lang = localStorage.getItem('lux-liwa-lang') === '1' ? 1 : 0; } catch { /* Private mode: start in English. */ }
 let step = 'photo', facts = {}, lesson = null, sums = [], sumIndex = 0, questionIndex = 0, reader = 0;
+let guess = '', exchange = null, quantity = 1, paid = [], touristLanguage = 'en';
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem('lux-liwa-product')); } catch { /* Nothing saved. */ }
 const t = (key) => text[key][lang];
 
 function make(tag, className, content) {
@@ -82,17 +126,25 @@ function arabic(words) {
   node.dir = 'rtl';
   return node;
 }
-function speak(words) {
+// One player, reused, because iPhones only let a player speak later if a tap has started it once.
+const player = new Audio();
+function deviceVoice(words, language) {
+  if (!('speechSynthesis' in window)) return;
   const speech = new SpeechSynthesisUtterance(words);
-  speech.lang = 'en-US';
-  speech.rate = 0.85;
-  speechSynthesis.cancel();
+  speech.lang = language === 'ar' ? 'ar-AE' : language === 'en' ? 'en-US' : language;
+  speech.rate = 0.9;
   speechSynthesis.speak(speech);
+}
+function speak(words, language = 'en') {
+  window.speechSynthesis?.cancel();
+  player.pause();
+  if (language !== 'en') return deviceVoice(words, language);
+  player.src = `/api/speak?text=${encodeURIComponent(words)}`;
+  player.play().catch((error) => { if (error.name !== 'AbortError') deviceVoice(words, language); });
 }
 function hear(words) {
   const button = make('button', 'hear', t('hear'));
   button.type = 'button';
-  button.hidden = !('speechSynthesis' in window);
   button.setAttribute('aria-label', `${t('hear')}: ${words}`);
   button.addEventListener('click', () => speak(words));
   return button;
@@ -126,21 +178,31 @@ function show(name) {
   document.body.dataset.step = name;
   document.querySelectorAll('[data-screen]').forEach((screen) => { screen.hidden = screen.dataset.screen !== name; });
   $('bar').value = steps.indexOf(name);
+  $('bar').hidden = name === 'live';
+  const stall = saved?.name && saved?.price;
+  $('stall').hidden = !stall;
+  if (stall) $('stall').textContent = `${t('goLive')}: ${saved.name}`;
   $('back').hidden = name === 'photo';
   window.speechSynthesis?.cancel();
+  player.pause();
+  stopRecording();
   scrollTo(0, 0);
   document.querySelector(`[data-screen=${name}] h1`).focus({ preventScroll: true });
 }
 
 // The code writes the price and the maker from what the seller typed. The AI never does.
 function pitchLines() {
-  const [, price] = dirhams(facts.price);
-  return [
-    { en: 'Hello, welcome! Please have a look.', ar: 'مرحباً، أهلاً بك! تفضل بإلقاء نظرة.' },
-    lesson.ask,
-    { en: `${lesson.is.en} ${facts.maker ? `Made by ${facts.maker}. ` : ''}The price is AED ${facts.price}.`,
-      ar: `${lesson.is.ar} السعر ${price}.` }
-  ];
+  const made = facts.maker ? ` Made by ${facts.maker}.` : '';
+  const join = (a, b) => ({ en: `${a.en} ${b.en}`, ar: `${a.ar} ${b.ar}` });
+  const hello = { en: 'Hello, welcome!', ar: 'مرحباً، أهلاً بك!' };
+  const is = { en: `${lesson.is.en}${made}`, ar: lesson.is.ar };
+  const price = { en: `The price is AED ${facts.price}.`, ar: `السعر ${dirhams(facts.price)[1]}.` };
+  const honest = { en: 'Ask me anything. If I do not know, I will tell you.', ar: 'اسألني أي سؤال. إن لم أعرف الإجابة فسأخبرك.' };
+  return {
+    try: [join(hello, lesson.do), lesson.ask, join(is, price)],
+    fit: [join(hello, lesson.ask), lesson.do, join(is, price)],
+    trust: [join(hello, is), honest, join(lesson.do, price)]
+  }[lesson.way];
 }
 
 function renderLesson() {
@@ -171,8 +233,10 @@ function render() {
   $('reply').placeholder = t('reply');
   $('reply').setAttribute('aria-label', t('reply'));
   renderLesson();
+  if (step === 'way') renderWay();
   if (step === 'tourist') ask();
   if (step === 'change') renderSum();
+  if (step === 'live') renderLive();
 }
 
 // Ask for the lesson as soon as the name is known, so it is usually ready before the price is typed.
@@ -216,9 +280,36 @@ async function usePhoto(file) {
 function begin() {
   sums = priceRound(facts.price);
   sumIndex = questionIndex = 0;
+  guess = '';
+  remember();
   $('side-name').textContent = facts.name;
   renderLesson();
-  show('words');
+  renderWay();
+  show('way');
+}
+
+function remember() {
+  const { name, ar, price, maker, inside, food } = facts;
+  saved = { name, ar, price, maker, inside, food, way: lesson?.way ?? facts.way };
+  try { localStorage.setItem('lux-liwa-product', JSON.stringify(saved)); } catch { /* Not saved in private mode. */ }
+}
+
+// The seller guesses before seeing the answer, because guessing first helps people remember it.
+function renderWay() {
+  const name = facts.name.toLowerCase();
+  $('way-title').textContent = lang ? `كيف تبيع هذا المنتج: ${facts.ar || facts.name}؟` : `How do you sell ${name}?`;
+  $('ways').replaceChildren(...Object.entries(ways).map(([key, way]) => {
+    const button = make('button', '', way.label[lang]);
+    button.type = 'button';
+    button.disabled = Boolean(guess);
+    if (guess && key === lesson.way) button.dataset.result = 'right';
+    else if (guess === key) button.dataset.result = 'wrong';
+    button.addEventListener('click', () => { guess = key; renderWay(); $('way-next').focus({ preventScroll: true }); });
+    return button;
+  }));
+  const way = ways[lesson.way];
+  $('why').replaceChildren(...(guess ? [make('p', '', way.why[lang]), make('p', '', way.other[lang])] : []));
+  $('way-next').hidden = !guess;
 }
 
 // The last two questions are fixed: every seller meets a price complaint and something they must check.
@@ -300,25 +391,158 @@ $('next-question').addEventListener('click', () => {
   if (questionIndex < 2) { questionIndex += 1; ask(); } else { show('change'); renderSum(); }
 });
 
-const Recognition = window.SpeechRecognition ?? window.webkitSpeechRecognition;
-if (Recognition) {
+// Records one short answer. Tapping the same button again, or 15 seconds, ends it.
+let recorder = null;
+const stopRecording = () => { if (recorder?.state === 'recording') recorder.stop(); };
+async function record(button) {
+  player.play().catch(() => {});
+  player.pause();
+  window.speechSynthesis?.cancel();
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  recorder = new MediaRecorder(stream, { audioBitsPerSecond: 32000 });
+  const parts = [];
+  recorder.ondataavailable = ({ data }) => parts.push(data);
+  button.setAttribute('aria-pressed', 'true');
+  const limit = setTimeout(stopRecording, 15000);
+  await new Promise((resolve) => { recorder.onstop = resolve; recorder.start(); });
+  clearTimeout(limit);
+  stream.getTracks().forEach((track) => track.stop());
+  button.setAttribute('aria-pressed', 'false');
+  const file = new FileReader();
+  await new Promise((resolve) => { file.onload = resolve; file.readAsDataURL(new Blob(parts)); });
+  return file.result.split(',')[1];
+}
+
+if (navigator.mediaDevices && window.MediaRecorder) {
   $('mic').hidden = false;
-  let listening = null;
-  $('mic').addEventListener('click', () => {
-    if (listening) return listening.stop();
-    speechSynthesis?.cancel();
-    listening = new Recognition();
-    listening.lang = 'en-US';
-    listening.interimResults = true;
-    listening.onresult = ({ results }) => {
-      $('reply').value = [...results].map((part) => part[0].transcript).join('');
-      $('send').disabled = !$('reply').value.trim();
-    };
-    listening.onend = () => { listening = null; $('mic').setAttribute('aria-pressed', 'false'); };
-    listening.start();
-    $('mic').setAttribute('aria-pressed', 'true');
+  $('mic').addEventListener('click', async () => {
+    if (recorder?.state === 'recording') return stopRecording();
+    $('reply').placeholder = t('listening');
+    try {
+      const audio = await record($('mic'));
+      if (step !== 'tourist') return;
+      $('reply').placeholder = t('working');
+      $('reply').value = (await api('hear', { audio, name: facts.name })).text;
+      $('send').disabled = false;
+      $('reply').placeholder = t('reply');
+    } catch (error) { $('reply').placeholder = t(error.name === 'NotAllowedError' ? 'noMic' : 'noHear'); }
   });
 }
+
+// Live help at the stall.
+function renderExchange() {
+  const box = $('heard');
+  if (!exchange) return box.replaceChildren(make('p', '', t('liveHint')));
+  if (exchange.message) return box.replaceChildren(make('p', '', exchange.message));
+  const play = make('button', 'play', t('sayLoud'));
+  play.type = 'button';
+  const said = (words, language, className) => {
+    const p = make('p', className, words);
+    p.lang = language;
+    p.dir = 'auto';
+    return p;
+  };
+  if (exchange.side === 'tourist') {
+    play.addEventListener('click', () => speak(exchange.reply, exchange.language));
+    box.replaceChildren(said(exchange.heard, exchange.heardLanguage, ''), said(exchange.ar, 'ar', 'big'), make('h2', '', t('sayThis')), said(exchange.reply, exchange.language, 'big'), said(exchange.replyAr, 'ar', ''), play);
+  } else {
+    play.addEventListener('click', () => speak(exchange.say, exchange.language));
+    box.replaceChildren(said(exchange.heard, 'ar', ''), said(exchange.say, exchange.language, 'big'), play);
+  }
+}
+function renderTill() {
+  const total = quantity * facts.price;
+  const given = paid.reduce((sum, note) => sum + note, 0);
+  const money = (amount) => dirhams(amount)[lang];
+  $('quantity').textContent = lang ? quantity.toLocaleString('ar-u-nu-arab') : quantity;
+  $('less').disabled = quantity === 1;
+  $('owed').textContent = `${t('total')} ${money(total)}`;
+  const box = $('back-change');
+  if (!given) return box.replaceChildren();
+  const clear = make('button', 'link', t('clear'));
+  clear.type = 'button';
+  clear.addEventListener('click', () => { paid = []; renderTill(); });
+  const rows = [make('p', '', `${t('got')} ${money(given)}`)];
+  if (given < total) rows.push(make('p', 'big', `${t('short')} ${money(total - given)}`));
+  else if (given === total) rows.push(make('p', 'big', t('exact')));
+  else {
+    const { change, notes } = giveBack(total, given);
+    const play = make('button', 'play', t('sayLoud'));
+    play.type = 'button';
+    play.addEventListener('click', () => speak(`That is AED ${total}. Here is AED ${change} change. Thank you!`));
+    rows.push(make('p', 'huge', `${t('giveBack')} ${money(change)}`), make('p', '', notes.map((note) => lang ? note.toLocaleString('ar-u-nu-arab') : note).join(' + ')), play);
+  }
+  box.replaceChildren(...rows, clear);
+}
+function renderLive() {
+  $('live-title').textContent = `${facts.name[0].toUpperCase()}${facts.name.slice(1)}, AED ${facts.price}`;
+  $('mic-tourist').querySelector('span').textContent = t('touristTalks');
+  $('mic-seller').querySelector('span').textContent = t('youTalk');
+  $('typed').placeholder = t('typeTourist');
+  $('typed').setAttribute('aria-label', t('typeTourist'));
+  $('notes').replaceChildren(...[5, 10, 20, 50, 100, 200, 500, 1000].map((note) => {
+    const button = make('button', '', lang ? note.toLocaleString('ar-u-nu-arab', { useGrouping: false }) : note);
+    button.type = 'button';
+    button.addEventListener('click', () => { paid.push(note); renderTill(); });
+    return button;
+  }));
+  renderExchange();
+  renderTill();
+}
+function openLive() {
+  exchange = null;
+  quantity = 1;
+  paid = [];
+  touristLanguage = 'en';
+  remember();
+  $('side-name').textContent = facts.name;
+  tab('talk');
+  renderLive();
+  show('live');
+}
+function tab(name) {
+  document.querySelector('.live').dataset.tab = name;
+  for (const key of ['talk', 'change']) $(`tab-${key}`).setAttribute('aria-pressed', String(key === name));
+}
+async function help(side, input) {
+  exchange = { message: t('working') };
+  renderExchange();
+  try {
+    const answer = await api('live', { ...facts, way: saved.way, ...input, side, to: touristLanguage });
+    exchange = { ...answer, side };
+    if (side === 'tourist') touristLanguage = answer.heardLanguage;
+  } catch { exchange = { message: t('noHear') }; }
+  renderExchange();
+  if (side === 'seller' && exchange.say) speak(exchange.say, exchange.language);
+}
+for (const side of ['tourist', 'seller']) {
+  $(`mic-${side}`).addEventListener('click', async () => {
+    const button = $(`mic-${side}`);
+    if (recorder?.state === 'recording') return stopRecording();
+    const label = button.querySelector('span');
+    try {
+      label.textContent = t('listening');
+      const audio = await record(button);
+      if (step !== 'live') return;
+      renderLive();
+      await help(side, { audio });
+    } catch {
+      exchange = { message: t('noMic') };
+      $('type').hidden = false;
+      renderLive();
+    }
+  });
+}
+$('type').addEventListener('submit', (event) => {
+  event.preventDefault();
+  if ($('typed').value.trim()) help('tourist', { text: $('typed').value.trim() });
+});
+$('tab-talk').addEventListener('click', () => tab('talk'));
+$('tab-change').addEventListener('click', () => tab('change'));
+$('less').addEventListener('click', () => { quantity = Math.max(1, quantity - 1); renderTill(); });
+$('moreItems').addEventListener('click', () => { quantity = Math.min(99, quantity + 1); renderTill(); });
+$('go-live').addEventListener('click', openLive);
+$('stall').addEventListener('click', () => { facts = { ...saved }; openLive(); });
 
 function renderSum() {
   const sum = sums[sumIndex];
@@ -363,6 +587,7 @@ $('facts').addEventListener('submit', async (event) => {
   const name = $('name').value.trim();
   // The Arabic name came from the photo, so drop it if the seller corrected the English one.
   facts = { ...facts, ar: name === facts.seen ? facts.ar : '', name, price: Number($('price').value), maker: $('maker').value.trim(), inside: $('inside').value.trim() };
+  if (event.submitter === $('customer')) { if (facts.food === undefined) facts.food = true; return openLive(); }
   $('make').disabled = true;
   $('make').textContent = t('making');
   $('facts-problem').textContent = '';
@@ -379,8 +604,9 @@ document.querySelectorAll('[data-next]').forEach((button) => button.addEventList
   if (step === 'tourist') { questionIndex = 0; $('reply').value = ''; ask(); }
 }));
 $('back').addEventListener('click', () => {
-  const sampled = lesson === sample.lesson && step === 'words';
-  show(sampled ? 'photo' : steps[steps.indexOf(step) - 1]);
+  const sampled = lesson === sample.lesson && step === 'way';
+  show(step === 'live' ? (lesson ? 'done' : 'photo') : sampled ? 'photo' : steps[steps.indexOf(step) - 1]);
+  if (step === 'way') renderWay();
   if (step === 'tourist') ask();
   if (step === 'change') renderSum();
 });

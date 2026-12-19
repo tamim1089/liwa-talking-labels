@@ -252,3 +252,13 @@ export function priceRound(price) {
     return paid ? [stallQuestion(quantity, price, paid, orders[(price + index * 2) % 6])] : [];
   });
 }
+
+// What to hand back for a real sale, using the fewest AED notes and coins.
+export function giveBack(total, paid) {
+  let left = paid - total;
+  const notes = [];
+  for (const note of [500, 200, 100, 50, 20, 10, 5, 1]) {
+    while (left >= note) { notes.push(note); left -= note; }
+  }
+  return { change: paid - total, notes };
+}

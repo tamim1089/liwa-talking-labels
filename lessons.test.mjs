@@ -1,7 +1,7 @@
 // Run with: node --test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dirhams, lessons, priceRound, ROUND, scoreAnswer, stallRound } from './public/lessons.mjs';
+import { dirhams, giveBack, lessons, priceRound, ROUND, scoreAnswer, stallRound } from './public/lessons.mjs';
 import { firstGood, unsupported } from './functions/_ai.mjs';
 
 function checkQuestion(question) {
@@ -70,4 +70,16 @@ test('a failed or slow model hands over to the next one', async () => {
   assert.equal(await firstGood([fail, async () => 'backup']), 'backup');
   assert.equal(await firstGood([slow, async () => 'backup'], 20), 'backup');
   await assert.rejects(firstGood([fail, fail]), /down/);
+});
+
+test('live change adds up for every total and payment', () => {
+  for (let total = 1; total <= 1000; total += 7) {
+    for (const paid of [20, 50, 100, 150, 200, 500, 1000]) {
+      if (paid < total) continue;
+      const { change, notes } = giveBack(total, paid);
+      assert.equal(notes.reduce((sum, note) => sum + note, 0), change);
+      assert.equal(total + change, paid);
+    }
+  }
+  assert.deepEqual(giveBack(30, 100).notes, [50, 20]);
 });

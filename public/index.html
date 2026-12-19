@@ -16,7 +16,7 @@
     <a class="brand" href="./">Lux Liwa</a>
     <button id="language" type="button"></button>
   </header>
-  <progress id="bar" max="6" value="0" data-label="progress"></progress>
+  <progress id="bar" max="7" value="0" data-label="progress"></progress>
 
   <aside aria-hidden="true"><img id="side-photo" alt="" hidden><div class="dunes"><i></i><i></i><i></i></div><p id="side-name"></p></aside>
 
@@ -30,6 +30,7 @@
       </label>
       <div class="links">
         <label class="link phone"><input id="gallery" type="file" accept="image/*"><span data-t="gallery"></span></label>
+        <button class="link" id="stall" type="button" hidden></button>
         <button class="link" id="sample" type="button" data-t="sample"></button>
       </div>
       <p class="problem" id="photo-problem" role="alert"></p>
@@ -45,8 +46,16 @@
         <label><span data-t="maker"></span><input id="maker" maxlength="80" autocomplete="off"></label>
         <label><span data-t="inside"></span><input id="inside" maxlength="80" autocomplete="off"></label>
         <p class="problem" id="facts-problem" role="alert"></p>
-        <div class="bar"><button class="primary" type="submit" id="make" data-t="make"></button></div>
+        <div class="bar"><button class="primary" type="submit" id="make" data-t="make"></button><button class="link" type="submit" id="customer" data-t="customer"></button></div>
       </form>
+    </section>
+
+    <section data-screen="way" hidden>
+      <h1 tabindex="-1" id="way-title"></h1>
+      <p class="lead" data-t="wayAsk"></p>
+      <div id="ways"></div>
+      <div id="why" role="status"></div>
+      <div class="bar"><button class="primary" id="way-next" type="button" data-next data-t="toWords" hidden></button></div>
     </section>
 
     <section data-screen="words" hidden>
@@ -84,7 +93,29 @@
     <section data-screen="done" hidden>
       <h1 tabindex="-1" data-t="doneTitle"></h1>
       <div id="card"></div>
-      <div class="bar"><button class="primary" id="restart" type="button" data-t="restart"></button><a class="link" href="practice.html" data-t="more"></a></div>
+      <div class="bar"><button class="primary" id="go-live" type="button" data-t="goLive"></button><button class="link" id="restart" type="button" data-t="restart"></button><a class="link" href="practice.html" data-t="more"></a></div>
+    </section>
+
+    <section data-screen="live" hidden>
+      <h1 tabindex="-1" id="live-title"></h1>
+      <div class="tabs" role="group"><button type="button" id="tab-talk" data-t="talk" aria-pressed="true"></button><button type="button" id="tab-change" data-t="changeTab" aria-pressed="false"></button></div>
+      <div class="live">
+        <div id="talk">
+          <div id="heard" role="status"></div>
+          <form id="type" hidden><input id="typed" maxlength="300" dir="auto"><button class="link" type="submit" data-t="translate"></button></form>
+          <div class="mics">
+            <button type="button" id="mic-tourist"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span></span></button>
+            <button type="button" id="mic-seller"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span></span></button>
+          </div>
+        </div>
+        <div id="till">
+          <div class="count"><span data-t="howMany"></span><button type="button" id="less" data-label="less">−</button><output id="quantity">1</output><button type="button" id="moreItems" data-label="moreItems">+</button></div>
+          <p id="owed"></p>
+          <p data-t="gave"></p>
+          <div id="notes"></div>
+          <div id="back-change" role="status"></div>
+        </div>
+      </div>
     </section>
   </main>
 </body>
