@@ -1,7 +1,7 @@
 // Run with: node --test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dirhams, lessons, ROUND, scoreAnswer, stallRound } from './lessons.mjs';
+import { dirhams, lessons, ROUND, scoreAnswer, stallRound } from './public/lessons.mjs';
 
 function checkQuestion(question) {
   assert.equal(question.options.length, 3);
