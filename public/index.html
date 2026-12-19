@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f5efe4">
+  <meta name="description" content="Take a photo of what you sell and practice selling it to tourists, in English and Arabic.">
+  <title>Lux Liwa</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23202f28'/%3E%3Ccircle cx='21' cy='12' r='5' fill='%23e3ae6d'/%3E%3Cpath d='M0 26Q14 14 32 23V32H0Z' fill='%23cb8b5f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="coach.css">
+  <script src="coach.mjs" type="module"></script>
+</head>
+<body data-step="photo">
+  <header>
+    <button id="back" type="button" data-label="back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <a class="brand" href="./">Lux Liwa</a>
+    <button id="language" type="button"></button>
+  </header>
+  <progress id="bar" max="6" value="0" data-label="progress"></progress>
+
+  <aside aria-hidden="true"><img id="side-photo" alt="" hidden><div class="dunes"><i></i><i></i><i></i></div><p id="side-name"></p></aside>
+
+  <main>
+    <section data-screen="photo">
+      <h1 tabindex="-1" data-t="photoTitle"></h1>
+      <label class="shoot" id="drop">
+        <input id="camera" type="file" accept="image/*" capture="environment">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span class="phone" data-t="take"></span><span class="laptop" data-t="drop"></span>
+      </label>
+      <div class="links">
+        <label class="link phone"><input id="gallery" type="file" accept="image/*"><span data-t="gallery"></span></label>
+        <button class="link" id="sample" type="button" data-t="sample"></button>
+      </div>
+      <p class="problem" id="photo-problem" role="alert"></p>
+    </section>
+
+    <section data-screen="check" hidden>
+      <h1 tabindex="-1" data-t="checkTitle"></h1>
+      <img id="photo" alt="" hidden>
+      <form id="facts">
+        <label><span data-t="name"></span><input id="name" maxlength="60" autocomplete="off" required></label>
+        <p id="reading" role="status"></p>
+        <label><span data-t="price"></span><input id="price" type="number" inputmode="numeric" min="1" max="400" step="1" required></label>
+        <label><span data-t="maker"></span><input id="maker" maxlength="80" autocomplete="off"></label>
+        <label><span data-t="inside"></span><input id="inside" maxlength="80" autocomplete="off"></label>
+        <p class="problem" id="facts-problem" role="alert"></p>
+        <div class="bar"><button class="primary" type="submit" id="make" data-t="make"></button></div>
+      </form>
+    </section>
+
+    <section data-screen="words" hidden>
+      <h1 tabindex="-1" data-t="wordsTitle"></h1>
+      <ul id="words"></ul>
+      <div class="bar"><button class="primary" type="button" data-next data-t="toPitch"></button></div>
+    </section>
+
+    <section data-screen="pitch" hidden>
+      <h1 tabindex="-1" data-t="pitchTitle"></h1>
+      <ol id="pitch"></ol>
+      <div class="bar"><button class="primary" type="button" data-next data-t="toTourist"></button></div>
+    </section>
+
+    <section data-screen="tourist" hidden>
+      <h1 tabindex="-1" data-t="touristTitle"></h1>
+      <div id="chat" role="log"></div>
+      <form class="bar" id="answer">
+        <div class="compose"><textarea id="reply" rows="1" maxlength="300" dir="auto"></textarea>
+          <button id="mic" type="button" data-label="mic" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></div>
+        <button class="primary" id="send" type="submit" data-t="send"></button>
+        <button class="primary" id="next-question" type="button" hidden></button>
+        <button class="link" id="retry" type="button" data-t="retry" hidden></button>
+      </form>
+    </section>
+
+    <section data-screen="change" hidden>
+      <h1 tabindex="-1" data-t="changeTitle"></h1>
+      <p id="sum"></p>
+      <div id="choices"></div>
+      <p id="sum-result" role="status"></p>
+      <div class="bar"><button class="primary" id="next-sum" type="button" hidden></button></div>
+    </section>
+
+    <section data-screen="done" hidden>
+      <h1 tabindex="-1" data-t="doneTitle"></h1>
+      <div id="card"></div>
+      <div class="bar"><button class="primary" id="restart" type="button" data-t="restart"></button><a class="link" href="practice.html" data-t="more"></a></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -242,3 +242,13 @@ export function scoreAnswer(question, selected) {
   }
   return selected === question.correct;
 }
+
+// Change sums for a seller's own price, paid with AED notes (600 is a 500 and a 100).
+export function priceRound(price) {
+  return [2, 3, 4].flatMap((quantity, index) => {
+    const total = quantity * price;
+    const paid = [20, 50, 100, 200, 500, 600, 1000].find((note) =>
+      note - total >= 3 && new Set([total, note - price, note - total]).size === 3);
+    return paid ? [stallQuestion(quantity, price, paid, orders[(price + index * 2) % 6])] : [];
+  });
+}
