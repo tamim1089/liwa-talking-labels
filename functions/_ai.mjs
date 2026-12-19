@@ -42,7 +42,7 @@ export function askText(env, names, messages, check) {
   }));
 }
 
-export const clean = (value, max = 80) => String(value ?? '').replace(/[\u0000-\u001f<>{}]/g, ' ').trim().slice(0, max);
+export const clean = (value, max = 80) => String(value ?? '').replace(/[\u0000-\u001f\u00a0\u202f<>{}]/g, ' ').trim().slice(0, max);
 
 export function readFacts(body) {
   const price = Math.round(Number(body.price));
@@ -52,12 +52,21 @@ export function readFacts(body) {
 }
 
 // Claims a seller must confirm first. A sentence that uses one the seller never typed is rejected.
-const CLAIMS = /\b(organic|natural|healthy|health|local|locally|region|liwa|emirati|uae|traditional|authentic|handmade|hand-made|homemade|fresh|freshly|best|finest|pure|safe|nut-free|sugar-free|vegan|halal|gluten-free|farm|family|imported|cures?|vitamins?|handcrafted|durable|premium|quality|genuine|original|luxury|luxurious|sourced|carefully|energy|heritage|cheap|cheapest|rare|unique|solid|perfect|wrapped|variety|varieties)\b/gi;
+const CLAIMS = /\b(organic|natural|healthy|health|local|locally|region|liwa|emirati|uae|traditional|authentic|handmade|hand-made|homemade|fresh|freshly|best|finest|pure|safe|nut-free|sugar-free|vegan|halal|gluten-free|farm|family|imported|cures?|vitamins?|handcrafted|durable|premium|quality|genuine|original|luxury|luxurious|sourced|carefully|energy|heritage|cheap|cheapest|rare|unique|solid|perfect|wrapped|variety|varieties|available|unavailable|discount|free|sold out|allowed)\b/gi;
 export function unsupported(sentence, facts) {
   const known = `${facts.name} ${facts.maker} ${facts.inside}`.toLowerCase();
   const claims = (sentence.match(CLAIMS) ?? []).filter((word) => !known.includes(word.toLowerCase()));
   const numbers = (sentence.match(/\d+/g) ?? []).filter((n) => Number(n) !== facts.price && !known.includes(n));
   return [...claims, ...numbers];
+}
+
+// Speech to text. A recording is at most 15 seconds, about 250 KB.
+export async function transcribe(env, audio, language, hint) {
+  if (typeof audio !== 'string' || !/^[A-Za-z0-9+/=]{100,1400000}$/.test(audio)) throw new RangeError('Record a short answer.');
+  const result = await env.AI.run('@cf/openai/whisper-large-v3-turbo', { audio, vad_filter: true, initial_prompt: hint, ...(language && { language }) });
+  const text = clean(result.text, 300);
+  if (!text) throw new RangeError('We could not hear any words.');
+  return { text, language: language || result.transcription_info?.language || 'en' };
 }
 
 export async function handle(request, run) {
