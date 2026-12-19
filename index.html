@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#202f28">
   <title>Lux Liwa</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23202f28'/%3E%3Ccircle cx='21' cy='12' r='5' fill='%23e3ae6d'/%3E%3Cpath d='M0 26Q14 14 32 23V32H0Z' fill='%23cb8b5f'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script src="app.mjs" type="module"></script>
 </head>
@@ -12,22 +13,28 @@
   <header><div class="wrap top"><a class="brand" href="./"><i aria-hidden="true">✦</i> Lux <span>Liwa</span></a><button id="language" lang="ar">العربية</button></div></header>
   <main class="wrap">
     <section class="hero">
-      <div><p class="eyebrow" id="context"></p><h1 id="headline"></h1><p class="intro" id="intro"></p></div>
+      <div><h1 id="headline"></h1><p class="intro" id="intro"></p></div>
       <div class="landscape" aria-hidden="true"><div class="sun"></div><div class="dune far"></div><div class="dune near"></div><div class="dune foreground"></div></div>
     </section>
     <section class="workspace" aria-label="Practice">
-      <aside><h2 id="choose"></h2><nav id="lessons" aria-labelledby="choose"></nav><p id="progress"></p></aside>
+      <aside><h2 id="choose"></h2><nav id="lessons" aria-labelledby="choose"></nav></aside>
       <article class="board">
-        <div class="board-top"><p class="eyebrow" id="scenario-label"></p><button id="listen" type="button"></button></div>
-        <h2 id="lesson-title" tabindex="-1"></h2><p id="situation"></p>
+        <div class="board-top"><h2 id="lesson-title" tabindex="-1"></h2><button id="listen" type="button"></button></div>
+        <p id="situation"></p>
         <form id="exercise">
-          <fieldset><legend id="prompt"></legend><div id="answers"></div></fieldset>
-          <button class="primary" id="submit" type="submit" disabled></button>
+          <fieldset id="options"><legend id="prompt"></legend><div id="answers"></div></fieldset>
+          <p id="feedback" role="status"></p>
+          <div id="say" hidden>
+            <p id="say-label"></p>
+            <p id="phrase" lang="en" dir="ltr"></p>
+            <p id="meaning"></p>
+            <button class="quiet" id="hear" type="button"></button>
+          </div>
+          <div class="actions"><button class="primary" id="submit" type="submit" disabled></button><button class="quiet" id="again" type="button" hidden></button></div>
         </form>
-        <p id="feedback" role="status"></p>
       </article>
     </section>
   </main>
-  <footer class="wrap" id="footer"></footer>
+  <footer class="wrap"><span id="footer"></span><button class="quiet" id="reset" type="button" hidden></button></footer>
 </body>
 </html>

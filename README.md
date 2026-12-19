@@ -22,11 +22,11 @@ Open [localhost:8768](http://127.0.0.1:8768). The lessons run without an API key
 
 | Scenario | What the learner does |
 | --- | --- |
-| Guide a visitor | Give a clear, responsible direction in a visitor interaction. |
-| Welcome a guest | Open a conversation and offer a visitor a choice. |
-| Run a stall | Calculate change in AED and see the arithmetic behind the answer. |
+| Guide a visitor | Answer five visitor questions about routes, heat, photos, and a stuck car. |
+| Welcome a guest | Handle five moments at a stall, from a first hello to a nut allergy. |
+| Run a stall | Work out change in AED for five sales. Each new round makes new sums. |
 
-Choose Arabic or English, work through a scenario, and check your answer. A correct answer shows the reasoning and counts the lesson toward session progress. The app has a right-to-left Arabic layout. Progress resets on reload.
+Choose Arabic or English and work through five questions in each lesson. A wrong answer says what went wrong and lets you try again. A correct answer gives you an English sentence to say out loud, with its Arabic meaning in Arabic mode. Progress and language are saved in the browser. On a shared laptop, "Start over" clears progress for the next learner.
 
 ## Proposed hardware and use
 
@@ -39,8 +39,9 @@ The proposed station uses an ordinary laptop or phone with a browser. Speakers o
 | File | Responsibility |
 | --- | --- |
 | `index.html`, `styles.css` | Semantic exercise form, responsive interface, and bidirectional layout. |
-| `app.mjs` | Scenario selection, language switching, scoring feedback, and optional read-aloud. |
-| `lessons.mjs` | Bilingual scenario data and a pure answer-checking function. |
+| `app.mjs` | Lesson flow, language switching, saved progress, feedback, and optional read-aloud. |
+| `lessons.mjs` | Bilingual questions, the stall sum generator, and a pure answer-checking function. |
+| `lessons.test.mjs` | Checks every question and 2,000 generated stall rounds. Run `node --test`. |
 | `docs/setup.html` | Hardware setup and practice flow visual. |
 | `docs/demo.md` | Five-minute walkthrough and short demo recording script. |
 | `docs/validation.md` | Browser checks and two-participant evidence sheet. |
