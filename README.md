@@ -38,6 +38,6 @@ node --test                              # 8 checks, no login needed
 
 `docs/` and `diagrams/` also hold the pitch, walkthrough and diagrams from our first version, which had the practice questions only. The photo lessons came later.
 
-The typeface is [Readex Pro](https://fonts.google.com/specimen/Readex+Pro), under the SIL Open Font License. The products and hand in the video come from [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft, under the MIT licence. The music and sounds are made by our own code.
+The typeface is [Readex Pro](https://fonts.google.com/specimen/Readex+Pro), under the SIL Open Font License. The products and hand in the video come from [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft, under the MIT licence. The music and sounds are made by our own code, and the voices by Google Gemini.
 
 ChatGPT/Codex and Claude Code helped write the code, lessons and documents.

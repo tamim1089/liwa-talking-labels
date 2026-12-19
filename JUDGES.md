@@ -2,7 +2,7 @@
 
 **Try it:** https://lux-liwa.pages.dev (made for a phone, also works on a laptop)
 
-**Watch it:** [one-minute video](docs/demo.mp4). The stall and people are animated. The app screens are captured from the live site.
+**Watch it:** [one-minute video](docs/demo.mp4). The stall and people are animated. The app screens are captured from the live site. The voices are AI-generated.
 
 You don't sell a pineapple the way you sell a shoe. Take a photo of your product, and Lux Liwa teaches you how to sell that one:
 
@@ -85,7 +85,7 @@ General AI chat tools can also role-play a customer. What we add is the way of s
 | Part | Status |
 | --- | --- |
 | Photo recognition, lessons, coaching, live help | Live AI. Nothing is pre-recorded. |
-| The video | The stall, people and products are drawn. The app screens are real captures, joined together and sped up. |
+| The video | The stall, people and products are drawn. The app screens are real captures, joined together and sped up. AI voices (Google Gemini) read our script in English and Arabic. |
 | "Try sample dates" | A written example. The coach in it is still live AI. |
 | The tourist in practice | Simulated. One question comes from the AI and two are written by us. |
 | Change sums | Calculated by code and tested for every price from AED 1 to 400. |
