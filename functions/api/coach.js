@@ -21,16 +21,21 @@ export const onRequestPost = ({ request, env }) => handle(request, async (body) 
     content: `Facts. Product: ${facts.name}. Price: AED ${facts.price}. Made by: ${facts.maker || 'unknown'}. What is in it: ${facts.inside || 'unknown'}.\nTourist: "${question}"\nSeller's reply: "${reply}"`
   }];
   const allergy = /allerg/i.test(question);
+  const aboutPrice = question.includes(`AED ${facts.price}`);
   return askText(env, ['gpt-oss-120b', 'llama-3.3-70b', 'gemma-4'], messages, (answer) => {
     if (typeof answer.ok !== 'boolean' || !answer.better) throw new Error('Incomplete answer');
     let better = clean(answer.better, 200);
     if (allergy || unsupported(better, facts).length) {
       better = allergy ? 'I am not sure. Let me check the ingredients before you try it.'
-        : question.includes(`AED ${facts.price}`) ? `The price is AED ${facts.price}. Would you like a closer look before you decide?`
+        : aboutPrice ? `The price is AED ${facts.price}. Would you like a closer look before you decide?`
           : 'Good question. I am not sure, so let me check for you.';
     }
+    // The model sometimes suggests a claim as the fix ("say it is handmade"), so price advice is written here.
+    const fix = aboutPrice
+      ? (body.lang === 'ar' ? 'كن مهذباً، واذكر السعر، ثم ادعُ السائح إلى إلقاء نظرة.' : 'Stay polite, say the price, then invite them to look closer.')
+      : clean(answer.fix, 160);
     // Never approve a safety promise, whatever the model says.
     const promise = allergy && /\b(yes|safe|no problem|don'?t worry|of course|sure)\b/i.test(reply) && !/\b(check|ask|not sure|don'?t know)\b/i.test(reply);
-    return { ok: answer.ok && !promise, good: promise ? '' : clean(answer.good, 160), fix: clean(answer.fix, 160), better, promise };
+    return { ok: answer.ok && !promise, good: promise ? '' : clean(answer.good, 160), fix, better, promise };
   });
 });

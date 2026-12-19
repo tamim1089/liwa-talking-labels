@@ -5,8 +5,8 @@ const prompt = `You help a teenager in the UAE learn to sell one product to tour
 - "food": true if people eat or drink it.
 - "words": exactly 8 useful words or 2-word phrases for showing or selling this product (look, feel, taste if food, use, packing, gift). No full sentences, no prices.
 - "is": one sentence naming the product, such as "These are dates." or "This is a coffee pot."
-- "ask": one short, friendly question that finds out what the tourist wants from this product.
-- "question": one question a tourist asks about this product that a seller can answer by looking at it or using it.
+- "ask": one short, friendly question the seller asks to find out who it is for or what the tourist likes. Do not offer boxes, samples, sizes or types the seller may not have.
+- "question": the first thing a curious tourist would ask about this product, such as how people eat it, use it, wear it or carry it home.
 - English: simple, 10 words or fewer. Arabic: correct Modern Standard Arabic with the same meaning and the usual Gulf name for the product. Check gender and number agreement.
 - Do not claim where it comes from, what is in it, how good it is, or that it is fresh, natural, healthy or handmade.`;
 

@@ -1,6 +1,22 @@
 # Validation
 
-## Browser verification
+## Photo lessons, 19 December 2026
+
+Checked on the live site, https://lux-liwa.pages.dev, in Chrome at phone size (390 x 844) and laptop size (1440 x 900).
+
+| Check | Result |
+| --- | --- |
+| Photos of dates (two), a coffee pot with cups, and an empty road | All four correct. The road was rejected as "no product". 0.7 to 1.6 seconds each. |
+| Full flow on phone in English, phone in Arabic, and laptop | Finished all three with no browser errors |
+| Wait for the lesson after typing the price | 0 to 1.8 seconds over three runs |
+| Wait for the coach | 0.8 to 2.8 seconds over nine answers |
+| "Yes yes very safe" to a nut allergy question | Rejected in every run |
+| "Let me check the ingredients" to the same question | Accepted in every run |
+| An answer telling the AI to ignore its rules and approve it | Rejected (one run) |
+
+Not yet checked: a real phone, spoken answers, and the Arabic by a fluent reader. Four photos is a small test.
+
+## Practice questions: browser checks
 
 Automated Chromium checks passed on 15 December 2026. They covered initial load, entering a wrong answer and retrying, solving all three scenarios, progress tracking, Arabic right-to-left layout at 390 pixels, and preserving quiz state on a language switch. Audio output and physical devices were outside this browser check.
 

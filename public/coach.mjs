@@ -9,8 +9,8 @@ const text = {
   checkTitle: ['Is this right?', 'هل هذا صحيح؟'],
   name: ['Product name', 'اسم المنتج'],
   price: ['Price in AED', 'السعر بالدرهم'],
-  maker: ['Who made it? (optional)', 'من صنعه؟ اكتب بالإنجليزية (اختياري)'],
-  inside: ['What is in it? (optional)', 'ما مكوناته؟ اكتب بالإنجليزية (اختياري)'],
+  maker: ['Who made it? (optional)', 'من صنعه؟ بالإنجليزية (اختياري)'],
+  inside: ['What is in it? (optional)', 'ما مكوناته؟ بالإنجليزية (اختياري)'],
   make: ['Make my lesson', 'جهّز درسي'],
   making: ['Making your lesson…', 'نجهّز درسك…'],
   reading: ['Looking at your photo…', 'ننظر إلى صورتك…'],
@@ -139,7 +139,7 @@ function pitchLines() {
     { en: 'Hello, welcome! Please have a look.', ar: 'مرحباً، أهلاً بك! تفضل بإلقاء نظرة.' },
     lesson.ask,
     { en: `${lesson.is.en} ${facts.maker ? `Made by ${facts.maker}. ` : ''}The price is AED ${facts.price}.`,
-      ar: `${lesson.is.ar} ${facts.maker ? `صنع: ${facts.maker}. ` : ''}السعر ${price}.` }
+      ar: `${lesson.is.ar} السعر ${price}.` }
   ];
 }
 
@@ -156,7 +156,7 @@ function renderLesson() {
     item.append(english(line.en), arabic(line.ar), hear(line.en));
     return item;
   }));
-  const title = make('h2', '', `${facts.name}, AED ${facts.price}`);
+  const title = make('h2', '', `${facts.name[0].toUpperCase()}${facts.name.slice(1)}, AED ${facts.price}`);
   title.dir = 'ltr';
   $('card').replaceChildren(title, ...pitch.map((line) => english(line.en)), english('I am not sure. Let me check for you.'));
 }
@@ -219,7 +219,6 @@ function begin() {
   $('side-name').textContent = facts.name;
   renderLesson();
   show('words');
-  $('words').scrollTo?.(0, 0);
 }
 
 // The last two questions are fixed: every seller meets a price complaint and something they must check.
@@ -270,7 +269,9 @@ $('answer').addEventListener('submit', async (event) => {
   const reply = $('reply').value.trim();
   if (!reply || $('send').textContent === t('checking')) return;
   const asked = questionIndex;
-  $('chat').append(make('p', 'me', reply));
+  const mine = make('p', 'me', reply);
+  mine.dir = 'auto';
+  $('chat').append(mine);
   $('send').disabled = true;
   $('send').textContent = t('checking');
   let result;

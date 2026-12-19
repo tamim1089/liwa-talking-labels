@@ -44,10 +44,13 @@ label:has(input[type=file]:focus-visible) { outline: 3px solid #aa4f29; outline-
 #facts input { width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid #8d8472; border-radius: 12px; background: var(--paper); font-size: 1.05rem; }
 #reading { margin: -6px 0 0; }
 
-#words { list-style: none; margin: 0 -16px; padding: 0 16px 12px; flex: 1; display: flex; align-items: stretch; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 16px; max-height: 430px; }
-#words li { flex: 0 0 84%; scroll-snap-align: start; background: var(--paper); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
-#words .en { font: 500 2rem/1.2 Georgia, serif; overflow-wrap: anywhere; }
-#words .ar { font-size: 1.5rem; }
+#words { list-style: none; margin: 0 0 12px; padding: 0; }
+#words li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 14px; min-height: 84px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+#words .en { font: 500 1.5rem/1.25 Georgia, serif; overflow-wrap: anywhere; }
+#words .ar { grid-row: 2; margin: 0; font-size: 1.2rem; }
+#words .hear { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+.ar { line-height: 1.5; }
+[dir=ltr] .ar { text-align: left; }
 .hear { align-self: start; justify-self: start; min-height: 44px; padding: 0; background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; }
 #pitch { margin: 0; padding: 0; list-style: none; display: grid; gap: 22px; padding-bottom: 16px; }
 #pitch p, #card p { margin: 0; line-height: 1.45; }
@@ -87,7 +90,7 @@ label:has(input[type=file]:focus-visible) { outline: 3px solid #aa4f29; outline-
   aside { grid-column: 1; grid-row: 1 / 4; display: block; position: relative; overflow: hidden; background: var(--ink); color: #fff8e9; }
   aside img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   aside p { position: absolute; inset-inline-start: 0; bottom: 0; margin: 0; padding: 14px 24px; font: 500 1.5rem Georgia, serif; background: var(--ink); border-start-end-radius: 14px; }
-  aside p:empty { display: none; }
+  aside p:empty, aside img:not([hidden]) + .dunes { display: none; }
   .dunes i { position: absolute; border-radius: 50%; }
   .dunes i:nth-child(1) { width: 110px; height: 110px; background: #e3ae6d; top: 16%; right: 18%; }
   .dunes i:nth-child(2) { width: 170%; height: 70%; background: #aa6849; bottom: -32%; left: 10%; }
@@ -109,10 +112,10 @@ label:has(input[type=file]:focus-visible) { outline: 3px solid #aa4f29; outline-
   #facts .bar { order: 3; }
   .bar { position: static; margin: 26px 0 0; padding: 0; display: flex; align-items: center; gap: 16px; }
   .primary { width: auto; min-height: 50px; font-size: 1rem; }
-  #words { display: grid; margin: 0; padding: 0; gap: 0; flex: none; max-height: none; overflow: visible; }
-  #words li { display: grid; grid-template-columns: 1.2fr 1fr auto; align-items: center; border-radius: 0; background: none; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  #words .en { font-size: 1.4rem; }
-  #words .ar { font-size: 1.25rem; }
+  #words li { grid-template-columns: 1.2fr 1fr auto; min-height: 64px; }
+  #words .en { grid-column: 1; grid-row: 1; }
+  #words .ar { grid-column: 2; grid-row: 1; }
+  #words .hear { grid-column: 3; grid-row: 1; }
   .compose { flex: 1; margin: 0; }
   #answer { align-items: end; }
   #choices { grid-template-columns: repeat(3, 1fr); }
