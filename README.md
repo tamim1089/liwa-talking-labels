@@ -6,7 +6,8 @@ Tatweer Hackathon Edition 2 · Community track · Al Dhafra
 
 [Open the app](https://lux-liwa.pages.dev) · [One-minute video](docs/demo.mp4) · [For the judges](JUDGES.md) · [Test record](docs/validation.md)
 
-[![Watch the one-minute video](assets/video.png)](docs/demo.mp4)
+https://github.com/user-attachments/assets/989c5d50-7fb2-4a75-81e4-e81714ebbf6d
+
 
 ![Phone screens: how to sell a pineapple, a corrected answer about a nut allergy, and live help with a tourist](assets/coach-phone.png)
 
