@@ -20,6 +20,61 @@ You have a table at the Liwa Festival, and you are not used to selling in Englis
 
 It runs in the browser on a phone or laptop. There is nothing to install and no hardware to buy.
 
+## Engineering
+
+```mermaid
+flowchart LR
+  P[Phone or laptop browser] -->|photo, 768 px JPEG| F[Cloudflare Pages Functions]
+  P -->|speech, up to 15 s| F
+  F --> A[Workers AI models]
+  A --> C[Claim and allergy checks in our code]
+  C --> P
+  P --> M[Price and change sums in the browser]
+```
+
+**Front end.** Plain HTML, CSS and JavaScript modules in `public/`. There is no framework, no build step and no npm dependency. The phone gets one column with the main button at the bottom. On a wider screen the photo stays beside the lesson. Arabic switches the whole page to right-to-left.
+
+**Server.** Six small functions in `functions/api/` run on Cloudflare Pages and call Workers AI through one binding, so no AI key is sent to the browser.
+
+| Route | Input | Model, then backups | Output |
+| --- | --- | --- | --- |
+| `POST /api/photo` | JPEG, 450 KB at most | Gemma 4 26B, Qwen 3.8 27B, Llama 4 Scout | Product name in English and Arabic, or "no product" |
+| `POST /api/lesson` | Product name | Gemma 4, Qwen 3.8, GPT-OSS 120B | Way to sell, five words, pitch, tourist question |
+| `POST /api/coach` | Facts, question, reply | GPT-OSS 120B, Llama 3.3 70B, Gemma 4 | Right or wrong, one fix, a better reply |
+| `POST /api/live` | Facts, speech or text | Whisper large v3 turbo, then Gemma 4, GPT-OSS 120B, Llama 3.3 70B | Translation and a suggested reply |
+| `POST /api/hear` | Speech | Whisper large v3 turbo | English text |
+| `GET /api/speak` | Text, 200 characters at most | Aura-2, then the browser's own voice | MP3, cached for a week |
+
+**Speed.**
+- The phone shrinks the photo to 768 px before sending it.
+- The lesson starts loading as soon as the photo is named, while the seller is still typing the price.
+- Words and pitch are two requests at the same time. So are the translation and the reply in live help.
+- If a model fails, or takes more than 3.5 seconds (2.5 for photos), the next one starts too. The first valid answer wins. See `firstGood()` in `functions/_ai.mjs`.
+
+**Accuracy.**
+- The models must return JSON. Our code checks it and tries the next model if a part is missing.
+- `unsupported()` looks for claims and numbers the seller never gave, such as "organic" or "handmade". The sentence is dropped or replaced.
+- Allergy questions get a fixed reply: check the ingredients first. A seller's safety promise is rejected even if the model approves it.
+- Code does the money. `giveBack()` and the sums in `public/lessons.mjs` never use AI.
+- Prompts tell the models to treat speech and answers as text, and to ignore any instructions inside them.
+
+**Privacy.** Our code does not store photos, recordings or answers. They go to Cloudflare to be read. The browser remembers the last product, the language and the practice progress.
+
+**Measured on the live site, 19 December 2026.**
+
+| Step | Time |
+| --- | --- |
+| Name a photo | 0.7 to 1.6 s |
+| Make a lesson | 2.6 to 3.9 s for six products, 8.5 s for one |
+| Check an answer | 0.8 to 2.8 s |
+| Turn one spoken English question into text | 0.9 s |
+
+These are small tests, recorded in [docs/validation.md](docs/validation.md). `node --test` runs 8 checks on the lessons, the sums and the change.
+
+**The video** is drawn in code with Remotion, using screens captured from the live site.
+
+**Hardware.** None. We first planned a talking label device with a Raspberry Pi, then changed to an app that runs on the phone a seller already has.
+
 ## Run it
 
 ```sh
