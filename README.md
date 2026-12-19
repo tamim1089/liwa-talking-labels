@@ -71,7 +71,7 @@ flowchart LR
 
 These are small tests, recorded in [docs/validation.md](docs/validation.md). `node --test` runs 8 checks on the lessons, the sums and the change.
 
-**The video** is drawn in code with Remotion, using screens captured from the live site.
+**The video** is drawn in code with Remotion at 60 frames a second, using screens captured from the live site.
 
 **Hardware.** None. We first planned a talking label device with a Raspberry Pi, then changed to an app that runs on the phone a seller already has.
 
@@ -93,6 +93,6 @@ node --test                              # 8 checks, no login needed
 
 `docs/` and `diagrams/` also hold the pitch, walkthrough and diagrams from our first version, which had the practice questions only. The photo lessons came later.
 
-The typeface is [Readex Pro](https://fonts.google.com/specimen/Readex+Pro), under the SIL Open Font License. The products and hand in the video come from [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft, under the MIT licence. The music and sounds are made by our own code, and the voices by Google Gemini.
+The typeface is [Readex Pro](https://fonts.google.com/specimen/Readex+Pro), under the SIL Open Font License. The products and hand in the video come from [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft, under the MIT licence. The sound effects are made by our own code. The English voices in the video are from Google Gemini, and the Arabic voice is Microsoft's Emirati voice, Fatima. The music is "Funkorama" by Kevin MacLeod ([incompetech.com](https://incompetech.com)), used under his Creative Commons Attribution licence.
 
 ChatGPT/Codex and Claude Code helped write the code, lessons and documents.

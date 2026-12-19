@@ -85,7 +85,7 @@ General AI chat tools can also role-play a customer. What we add is the way of s
 | Part | Status |
 | --- | --- |
 | Photo recognition, lessons, coaching, live help | Live AI. Nothing is pre-recorded. |
-| The video | The stall, people and products are drawn. The app screens are real captures, joined together and sped up. AI voices (Google Gemini) read our script in English and Arabic. |
+| The video | The stall, people and products are drawn. The app screens are real captures, joined together and sped up. AI voices read our script: Google Gemini in English and Microsoft's Emirati voice in Arabic. |
 | "Try sample dates" | A written example. The coach in it is still live AI. |
 | The tourist in practice | Simulated. One question comes from the AI and two are written by us. |
 | Change sums | Calculated by code and tested for every price from AED 1 to 400. |
