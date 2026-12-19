@@ -14,7 +14,20 @@ Checked on the live site, https://lux-liwa.pages.dev, in Chrome at phone size (3
 | "Let me check the ingredients" to the same question | Accepted in every run |
 | An answer telling the AI to ignore its rules and approve it | Rejected in both runs |
 
-Not yet checked: a real phone, spoken answers, and the Arabic by a fluent reader. Four photos is a small test.
+### Ways of selling and live help, added later the same evening
+
+| Check | Result |
+| --- | --- |
+| Way chosen for seven products | Pineapple and perfume: try it. Shoes, basket, coffee pot and lamp: fit. Honey: trust. |
+| Wait for a new lesson, seven products | 2.6 to 3.9 seconds for six, 8.5 seconds for one |
+| English question, made by a computer voice, turned into text | Every word correct, 0.9 seconds |
+| A recorded Arabic sentence from a public speech set (FLEURS) | Almost word for word, translated in 3.6 seconds |
+| A typed question in German | Understood, and answered in German |
+| "I am allergic to nuts, is it ok?" in live help | Answered "Let me check the ingredients" in both runs |
+| Change given back, 143 totals against seven payments | The notes always add up |
+| Full flow on phone and laptop with a simulated microphone | Finished with no browser errors |
+
+Not yet checked: a real phone with a real microphone in a noisy place, and the Arabic by a fluent reader. These are small tests.
 
 ## Practice questions: browser checks
 
