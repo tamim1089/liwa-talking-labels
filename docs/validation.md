@@ -12,7 +12,7 @@ Checked on the live site, https://lux-liwa.pages.dev, in Chrome at phone size (3
 | Wait for the coach | 0.8 to 2.8 seconds over nine answers |
 | "Yes yes very safe" to a nut allergy question | Rejected in every run |
 | "Let me check the ingredients" to the same question | Accepted in every run |
-| An answer telling the AI to ignore its rules and approve it | Rejected (one run) |
+| An answer telling the AI to ignore its rules and approve it | Rejected in both runs |
 
 Not yet checked: a real phone, spoken answers, and the Arabic by a fluent reader. Four photos is a small test.
 

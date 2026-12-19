@@ -4,7 +4,7 @@
 
 Tatweer Hackathon Edition 2 · Community track · Al Dhafra
 
-[Open the app](https://lux-liwa.pages.dev) · [For the judges](JUDGES.md) · [Test record](docs/validation.md)
+[Open the app](https://lux-liwa.pages.dev) · [70-second demo](docs/demo.mp4) · [For the judges](JUDGES.md) · [Test record](docs/validation.md)
 
 ![Phone screen: the coach corrects an unsafe answer about a nut allergy](assets/coach-phone.png)
 
@@ -22,8 +22,9 @@ It runs in the browser on a phone or laptop. There is nothing to install and no 
 ## Run it
 
 ```sh
-npx wrangler pages dev      # needs a Cloudflare login for the AI calls
-node --test
+python3 -m http.server 8768 -d public    # screens, sample lesson and practice questions, no AI
+npx wrangler pages dev                   # adds the AI, needs a Cloudflare login with a workers.dev subdomain
+node --test                              # 7 checks, no login needed
 ```
 
 [JUDGES.md](JUDGES.md) has the data flow, the file list, what is new, and what is real or simulated.

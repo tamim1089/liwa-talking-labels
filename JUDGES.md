@@ -2,6 +2,8 @@
 
 **Try it:** https://lux-liwa.pages.dev (made for a phone, also works on a laptop)
 
+**Watch it:** [70-second demo](docs/demo.mp4), filmed on the live site
+
 Take a photo of something you could sell. Lux Liwa names it, teaches you five words and a short pitch in English and Arabic, then plays a tourist who asks you questions. You answer in your own words and it tells you what to fix. Last, you practice giving change at your own price.
 
 It is for young people in Al Dhafra who want to sell at the Liwa Festival and are not used to selling in English.
@@ -36,10 +38,15 @@ Our code does not save photos or answers. They go to Cloudflare Workers AI to be
 
 ## Run it
 
+The live site is the quickest way to try it. To run it yourself:
+
 ```sh
-npx wrangler pages dev      # needs a Cloudflare login for the AI calls
-node --test                 # 7 checks, no login needed
+python3 -m http.server 8768 -d public    # screens, sample lesson and practice questions, no AI
+npx wrangler pages dev                   # adds the AI, needs a Cloudflare login with a workers.dev subdomain
+node --test                              # 7 checks, no login needed
 ```
+
+We tested the AI on the live site. The local AI command did not start on our laptop, because our account has no workers.dev subdomain.
 
 | File | Job |
 | --- | --- |
