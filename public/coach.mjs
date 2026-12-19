@@ -296,7 +296,8 @@ function remember() {
 
 // The seller guesses before seeing the answer, because guessing first helps people remember it.
 function renderWay() {
-  const name = facts.name.toLowerCase();
+  // "This is a pineapple." gives "a pineapple", so the question reads correctly for one or many.
+  const name = lesson.is.en.match(/^(?:This is|These are) (.+)\.$/i)?.[1] ?? facts.name.toLowerCase();
   $('way-title').textContent = lang ? `كيف تبيع هذا المنتج: ${facts.ar || facts.name}؟` : `How do you sell ${name}?`;
   $('ways').replaceChildren(...Object.entries(ways).map(([key, way]) => {
     const button = make('button', '', way.label[lang]);
@@ -453,7 +454,7 @@ function renderExchange() {
 function renderTill() {
   const total = quantity * facts.price;
   const given = paid.reduce((sum, note) => sum + note, 0);
-  const money = (amount) => dirhams(amount)[lang];
+  const money = (amount) => dirhams(amount)[lang].replace(' ', '\u00a0');
   $('quantity').textContent = lang ? quantity.toLocaleString('ar-u-nu-arab') : quantity;
   $('less').disabled = quantity === 1;
   $('owed').textContent = `${t('total')} ${money(total)}`;
